@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administration Page</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top, #0f172a, #1e293b);
+    color: #f1f5f9;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    overflow-x: hidden;
+  }
+  h1 {
+    margin-top: 30px;
+    font-size: 2.5rem;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .org-chart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    position: relative;
+  }
+  .level-title {
+    font-size: 1.3rem;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .level {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 60px 0;
+    position: relative;
+  }
+  .level:before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    width: 3px;
+    height: 40px;
+    background: #94a3b8;
+  }
+  .level:first-of-type:before {
+    display: none;
+  }
+  .member {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 15px;
+    margin: 20px;
+    padding: 15px;
+    width: 200px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .member:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 10px 30px rgba(59,130,246,0.5);
+    border-color: #38bdf8;
+  }
+  .member img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+  }
+  .member:hover img {
+    transform: scale(1.05);
+  }
+  .name {
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: #e2e8f0;
+  }
+  .role {
+    color: #94a3b8;
+    font-size: 0.9rem;
+  }
+  /* Lines connecting members horizontally */
+  .level .member {
+    position: relative;
+  }
+  .level .member:before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -20px;
+    width: 20px;
+    height: 2px;
+    background: #94a3b8;
+  }
+  .level .member:first-child:before {
+    display: none;
+  }
+  /* Entry animation */
+  @keyframes fadeInUp {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  .level {
+    animation: fadeInUp 0.8s ease forwards;
+  }
+</style>
+</head>
+<body>
+
+<h1>JITM Administration</h1>
+<div class="org-chart">
+
+  <!-- Level 1 -->
+  <div class="level-title">Leadership</div>
+  <div class="level">
+    <div class="member">
+      <img src="https://placehold.co/200x250?text=Founder" alt="Founder">
+      <div class="name">Dr. Aisha Verma</div>
+      <div class="role">Founder & Chairperson</div>
+    </div>
+  </div>
+
+  <!-- Level 2 -->
+  <div class="level-title">Vice Principals</div>
+  <div class="level">
+    <div class="member">
+      <img src="https://placehold.co/200x250?text=VP1" alt="Vice Principal 1">
+      <div class="name">Mr. Rahul Mehta</div>
+      <div class="role">Vice Principal</div>
+    </div>
+    <div class="member">
+      <img src="https://placehold.co/200x250?text=VP2" alt="Vice Principal 2">
+      <div class="name">Ms. Neha Kapoor</div>
+      <div class="role">Vice Principal</div>
+    </div>
+  </div>
+
+  <!-- Level 3 -->
+  <div class="level-title">Heads of Departments</div>
+  <div class="level">
+    <div class="member">
+      <img src="https://placehold.co/200x250?text=HOD1" alt="Head of Department">
+      <div class="name">Mr. Arjun Singh</div>
+      <div class="role">HOD - Science</div>
+    </div>
+    <div class="member">
+      <img src="https://placehold.co/200x250?text=HOD2" alt="Head of Department">
+      <div class="name">Dr. Kavita Rao</div>
+      <div class="role">HOD - Management</div>
+    </div>
+    <div class="member">
+      <img src="https://placehold.co/200x250?text=HOD3" alt="Head of Department">
+      <div class="name">Mr. Sameer Khan</div>
+      <div class="role">HOD - Arts</div>
+    </div>
+  </div>
+
+  <!-- Level 4 -->
+  <div class="level-title">Coordinators</div>
+  <div class="level">
+    <div class="member">
+      <img src="https://placehold.co/200x250?text=Coord1" alt="Coordinator">
+      <div class="name">Dr. Priya Dutta</div>
+      <div class="role">Biology Coordinator</div>
+    </div>
+    <div class="member">
+      <img src="https://placehold.co/200x250?text=Coord2" alt="Coordinator">
+      <div class="name">Mr. Dev Patel</div>
+      <div class="role">Program Coordinator</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
